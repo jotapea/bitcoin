@@ -43,14 +43,34 @@ struct MemPoolOptions {
     /** A fee rate smaller than this is considered zero fee (for relaying, mining and transaction creation) */
     CFeeRate min_relay_feerate{DEFAULT_MIN_RELAY_TX_FEE};
     CFeeRate dust_relay_feerate{DUST_RELAY_TX_FEE};
+    // TODO can be removed, no longer necessary
+    std::optional<unsigned> max_datacarrier_bytes{DEFAULT_ACCEPT_DATACARRIER ? std::optional{MAX_DATACARRIER_RELAY} : std::nullopt};
     /**
      * A data carrying output is an unspendable output containing data. The script
      * type is designated as TxoutType::NULL_DATA.
-     *
-     * Maximum size of TxoutType::NULL_DATA scripts that this node considers standard.
+     */
+    bool datacarrier_accept{DEFAULT_ACCEPT_DATACARRIER};
+    /**
+     * Maximum size of a TxoutType::NULL_DATA script that this node considers standard (0 = no limit).
      * If nullopt, any size is nonstandard.
      */
-    std::optional<unsigned> max_datacarrier_bytes{DEFAULT_ACCEPT_DATACARRIER ? std::optional{MAX_OP_RETURN_RELAY} : std::nullopt};
+    std::optional<unsigned> datacarrier_sizelimit{DEFAULT_ACCEPT_DATACARRIER ? std::optional{DEFAULT_OP_RETURN_SIZE_LIMIT} : std::nullopt};
+    /**
+     * Maximum count of TxoutType::NULL_DATA outputs that this node considers standard (0 = no limit).
+     * If nullopt, any count is nonstandard.
+     */
+    std::optional<unsigned> datacarrier_countlimit{DEFAULT_ACCEPT_DATACARRIER ? std::optional{DEFAULT_OP_RETURN_COUNT_LIMIT} : std::nullopt};
+    /**
+     * Data envelopes exist within taproot script-path spend scripts, the unexecuted
+     * conditionals OP_FALSE OP_IF ... OP_ENDIF wrap any number of data pushes. These
+     * no-ops can be combined with any other locking script.
+     */
+    bool dataenvelopes_accept{DEFAULT_ACCEPT_DATAENVELOPES};
+    /**
+     * Maximum total bytes used for data envelopes inside a transaction that this node considers standard (0 = no limit).
+     * If nullopt, any size is nonstandard.
+     */
+    std::optional<unsigned> dataenvelopes_sizelimit{DEFAULT_ACCEPT_DATAENVELOPES ? std::optional{DEFAULT_ENVELOPES_SIZE_LIMIT} : std::nullopt};
     bool permit_bare_multisig{DEFAULT_PERMIT_BAREMULTISIG};
     bool require_standard{true};
     bool persist_v1_dat{DEFAULT_PERSIST_V1_DAT};

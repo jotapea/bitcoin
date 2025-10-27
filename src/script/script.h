@@ -542,6 +542,11 @@ public:
      */
     unsigned int GetSigOpCount(const CScript& scriptSig) const;
 
+    /**
+     * Aggregate bytes size of data envelopes
+     */
+    unsigned int GetDataEnvelopesSize() const;
+
     /*
      * OP_1 <0x4e73>
      */

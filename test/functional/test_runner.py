@@ -343,6 +343,7 @@ BASE_SCRIPTS = [
     'interface_ipc.py',
     'feature_anchors.py',
     'mempool_datacarrier.py',
+    'mempool_dataenvelopes.py',
     'feature_coinstatsindex.py',
     'feature_coinstatsindex_compatibility.py',
     'wallet_orphanedreward.py',
